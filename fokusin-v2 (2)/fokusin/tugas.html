@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Fokusin: manajemen tugas, Pomodoro, dan menara fokus yang tumbuh setiap sesi."
+    />
+    <title>Tugas · Fokusin</title>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="side">
+        <nav aria-label="Navigasi utama">
+          <ul>
+            <li>
+              <a href="index.html" title="Dashboard"
+                ><i class="bx bx-home-alt-2" aria-hidden="true"></i
+                ><span class="lbl vh">Dashboard</span></a
+              >
+            </li>
+            <li>
+              <a href="tugas.html" title="Tugas" aria-current="page"
+                ><i class="bx bx-task" aria-hidden="true"></i
+                ><span class="lbl vh">Tugas</span></a
+              >
+            </li>
+            <li>
+              <a href="pomodoro.html" title="Pomodoro"
+                ><i class="bx bx-timer" aria-hidden="true"></i
+                ><span class="lbl vh">Pomodoro</span></a
+              >
+            </li>
+            <li>
+              <a href="statistik.html" title="Statistik"
+                ><i class="bx bx-bar-chart-alt-2" aria-hidden="true"></i
+                ><span class="lbl vh">Statistik</span></a
+              >
+            </li>
+          </ul>
+        </nav>
+        <ul>
+          <li>
+            <a href="statistik.html#pencapaian" title="Pencapaian"
+              ><i class="bx bx-trophy" aria-hidden="true"></i
+              ><span class="lbl vh">Pencapaian</span></a
+            >
+          </li>
+        </ul>
+      </aside>
+      <div class="main">
+        <header class="topbar">
+          <a class="brand" href="index.html">fokus<b>in</b></a>
+          <form class="search" role="search" action="tugas.html" method="get">
+            <i class="bx bx-search" aria-hidden="true"></i
+            ><input
+              type="search"
+              name="q"
+              id="globalSearch"
+              placeholder="Cari tugas…"
+              aria-label="Cari tugas"
+            />
+          </form>
+          <button
+            class="kbd-btn"
+            type="button"
+            id="openPalette"
+            aria-label="Buka palet perintah"
+          >
+            <i class="bx bx-command" aria-hidden="true"></i><span>Ctrl K</span>
+          </button>
+          <a
+            class="lvl"
+            href="statistik.html#pencapaian"
+            aria-label="Level dan XP"
+            ><b id="lvlNum">Lv 1</b><i class="xpbar"><u id="xpFill"></u></i
+          ></a>
+          <button
+            class="icon-btn"
+            type="button"
+            id="themeToggle"
+            aria-label="Ganti tema terang atau gelap"
+          >
+            <i class="bx bx-moon" aria-hidden="true"></i>
+          </button>
+          <span class="av" title="Dilong">DL</span>
+          <a class="btn btn-pri" href="tugas.html#baru" aria-label="Tugas baru"
+            ><i class="bx bx-plus" aria-hidden="true"></i
+            ><span class="t">Tugas baru</span></a
+          >
+        </header>
+        <div class="ticker" aria-hidden="true">
+          <div>
+            <span>FOKUS</span><span>✦</span><span>SELESAIKAN</span><span>✦</span
+            ><span>ISTIRAHAT</span><span>✦</span><span>ULANGI</span
+            ><span>✦</span><span>TUMBUH</span><span>✦</span
+            ><span>SATU BALOK SATU SESI</span><span>✦</span><span>FOKUS</span
+            ><span>✦</span><span>SELESAIKAN</span><span>✦</span
+            ><span>ISTIRAHAT</span><span>✦</span><span>ULANGI</span
+            ><span>✦</span><span>TUMBUH</span><span>✦</span
+            ><span>SATU BALOK SATU SESI</span><span>✦</span>
+          </div>
+        </div>
+        <main id="konten">
+          <div class="bento">
+            <section class="card s12 reveal" aria-labelledby="h-cap">
+              <div class="card-head">
+                <div>
+                  <h2 id="h-cap">Tambah cepat</h2>
+                  <p>
+                    Satu kalimat cukup. Contoh: Baca jurnal lusa !sedang #kuliah
+                    2p
+                  </p>
+                </div>
+                <a class="btn btn-ghost" href="#baru" id="openForm"
+                  ><i class="bx bx-edit-alt"></i>Formulir lengkap</a
+                >
+              </div>
+              <form
+                class="capture"
+                id="capture"
+                autocomplete="off"
+                style="width: 100%"
+              >
+                <i class="bx bx-bolt-circle" aria-hidden="true"></i
+                ><label class="vh" for="capInput">Tambah tugas cepat</label
+                ><input
+                  id="capInput"
+                  type="text"
+                  placeholder="Ketik tugas, tanggal, !prioritas, #kategori, 3p"
+                /><button class="btn btn-pri" type="submit">Tambah</button>
+              </form>
+              <div class="cap-preview" id="capPreview" aria-live="polite"></div>
+            </section>
+            <div class="card tile s3 reveal">
+              <span class="ic"><i class="bx bx-layer"></i></span>
+              <div><b id="rk1">0</b><span>Tugas aktif</span></div>
+            </div>
+            <div class="card sun tile s3 reveal">
+              <span class="ic"><i class="bx bx-alarm"></i></span>
+              <div><b id="rk2">0</b><span>Jatuh tempo hari ini</span></div>
+            </div>
+            <div class="card coral tile s3 reveal">
+              <span class="ic"><i class="bx bx-error-circle"></i></span>
+              <div><b id="rk3">0</b><span>Terlambat</span></div>
+            </div>
+            <div class="card night tile s3 reveal">
+              <span class="ic"><i class="bx bx-check-double"></i></span>
+              <div><b id="rk4">0</b><span>Selesai</span></div>
+            </div>
+            <section class="card fx s7 reveal" aria-labelledby="h-progres">
+              <div class="card-head">
+                <div>
+                  <h2 id="h-progres">Progres tugas</h2>
+                  <p>Ringkasan alur kerja</p>
+                </div>
+              </div>
+              <div class="pgs">
+                <div>
+                  <strong>0</strong><span>Selesai</span>
+                  <div class="lines" aria-hidden="true">
+                    <i style="--h: 40%"></i><i style="--h: 70%"></i
+                    ><i style="--h: 55%"></i><i style="--h: 90%"></i
+                    ><i style="--h: 60%"></i><i style="--h: 80%"></i
+                    ><i style="--h: 45%"></i><i style="--h: 70%"></i
+                    ><i style="--h: 50%"></i><i style="--h: 85%"></i
+                    ><i style="--h: 60%"></i><i style="--h: 75%"></i>
+                  </div>
+                </div>
+                <div>
+                  <strong>0</strong><span>Dikerjakan</span>
+                  <div class="lines ol" aria-hidden="true">
+                    <i style="--h: 60%"></i><i style="--h: 85%"></i
+                    ><i style="--h: 50%"></i><i style="--h: 75%"></i
+                    ><i style="--h: 95%"></i><i style="--h: 55%"></i
+                    ><i style="--h: 70%"></i><i style="--h: 45%"></i
+                    ><i style="--h: 80%"></i><i style="--h: 65%"></i
+                    ><i style="--h: 90%"></i><i style="--h: 55%"></i>
+                  </div>
+                </div>
+                <div>
+                  <strong>0</strong><span>Terlambat</span>
+                  <div class="lines rd" aria-hidden="true">
+                    <i style="--h: 80%"></i><i style="--h: 50%"></i
+                    ><i style="--h: 65%"></i><i style="--h: 40%"></i
+                    ><i style="--h: 90%"></i><i style="--h: 60%"></i
+                    ><i style="--h: 45%"></i><i style="--h: 75%"></i
+                    ><i style="--h: 55%"></i><i style="--h: 70%"></i
+                    ><i style="--h: 40%"></i><i style="--h: 85%"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="strip">
+                <i class="bx bx-trending-up"></i>Seret kartu antar kolom untuk
+                mengubah status
+              </p>
+            </section>
+            <section class="card s5 reveal" aria-labelledby="h-cal">
+              <div class="card-head">
+                <div><h2 id="h-cal">Kalender tenggat</h2></div>
+              </div>
+              <div class="cal-head">
+                <button
+                  type="button"
+                  id="calPrev"
+                  aria-label="Bulan sebelumnya"
+                >
+                  <i class="bx bx-chevron-left"></i></button
+                ><span id="calTitle"></span
+                ><button
+                  type="button"
+                  id="calNext"
+                  aria-label="Bulan berikutnya"
+                >
+                  <i class="bx bx-chevron-right"></i>
+                </button>
+              </div>
+              <div class="cal" id="cal"></div>
+              <p class="small muted" style="margin-top: 10px; color: var(--mu)">
+                Titik = tenggat tugas. Klik tanggal untuk menyaring.
+              </p>
+            </section>
+          </div>
+          <section class="card reveal" aria-labelledby="h-papan">
+            <div class="card-head">
+              <div>
+                <h2 id="h-papan">Papan tugas</h2>
+                <p>Kanban, daftar, atau matriks prioritas</p>
+              </div>
+            </div>
+            <div class="toolbar">
+              <div class="search" role="search">
+                <i class="bx bx-search"></i
+                ><input
+                  type="search"
+                  id="cariTugas"
+                  placeholder="Cari tugas…"
+                  aria-label="Cari tugas"
+                />
+              </div>
+              <label class="vh" for="fPrioritas">Prioritas</label
+              ><select id="fPrioritas">
+                <option>Prioritas: Semua</option>
+                <option>Tinggi</option>
+                <option>Sedang</option>
+                <option>Rendah</option>
+              </select>
+              <label class="vh" for="fKategori">Kategori</label
+              ><select id="fKategori">
+                <option>Kategori: Semua</option>
+                <option>Kuliah</option>
+                <option>Proyek</option>
+                <option>Pribadi</option>
+              </select>
+              <label class="vh" for="sortTugas">Urutkan</label
+              ><select id="sortTugas">
+                <option value="baru">Urut: Terbaru</option>
+                <option value="tenggat">Urut: Tenggat</option>
+                <option value="prioritas">Urut: Prioritas</option>
+              </select>
+              <button
+                class="chip hi"
+                type="button"
+                id="dueChip"
+                hidden
+              ></button>
+              <div class="seg2" id="viewSeg" role="group" aria-label="Tampilan">
+                <button type="button" data-v="kanban" aria-pressed="true">
+                  Kanban</button
+                ><button type="button" data-v="list" aria-pressed="false">
+                  Daftar</button
+                ><button type="button" data-v="matrix" aria-pressed="false">
+                  Matriks
+                </button>
+              </div>
+            </div>
+          </section>
+          <div class="board" id="board"></div>
+          <dialog id="taskDialog" class="drawer" aria-labelledby="h-form">
+            <div class="dr-head">
+              <div>
+                <h2 id="h-form">Tambah tugas</h2>
+                <p class="small" style="color: var(--mu); margin: 2px 0 0">
+                  Isi detail, pecah jadi langkah kecil
+                </p>
+              </div>
+              <button
+                class="icon-btn"
+                type="button"
+                id="closeDrawer"
+                aria-label="Tutup"
+              >
+                <i class="bx bx-x"></i>
+              </button>
+            </div>
+            <form class="form" id="taskForm" novalidate>
+              <div class="field">
+                <label for="judul">Judul tugas</label
+                ><input
+                  id="judul"
+                  name="judul"
+                  type="text"
+                  placeholder="Contoh: Selesaikan laporan"
+                  maxlength="60"
+                  required
+                /><small class="err" id="err-judul" role="alert" hidden></small>
+              </div>
+              <div class="field">
+                <label for="deskripsi">Deskripsi</label
+                ><textarea
+                  id="deskripsi"
+                  name="deskripsi"
+                  placeholder="Catatan singkat"
+                ></textarea>
+              </div>
+              <div class="field">
+                <label for="langkah">Langkah-langkah (satu per baris)</label
+                ><textarea
+                  id="langkah"
+                  name="langkah"
+                  placeholder="Kumpulkan data&#10;Tulis draf&#10;Periksa ulang"
+                ></textarea>
+              </div>
+              <div class="two">
+                <div class="field">
+                  <label for="prioritas">Prioritas</label
+                  ><select id="prioritas">
+                    <option>Tinggi</option>
+                    <option selected>Sedang</option>
+                    <option>Rendah</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="kategori">Kategori</label
+                  ><select id="kategori">
+                    <option>Kuliah</option>
+                    <option>Proyek</option>
+                    <option>Pribadi</option>
+                  </select>
+                </div>
+              </div>
+              <div class="two">
+                <div class="field">
+                  <label for="tenggat">Tenggat</label
+                  ><input id="tenggat" type="date" required /><small
+                    class="err"
+                    id="err-tenggat"
+                    role="alert"
+                    hidden
+                  ></small>
+                </div>
+                <div class="field">
+                  <label for="estimasi">Estimasi sesi</label
+                  ><input
+                    id="estimasi"
+                    type="number"
+                    min="1"
+                    max="12"
+                    value="2"
+                  /><small
+                    class="err"
+                    id="err-estimasi"
+                    role="alert"
+                    hidden
+                  ></small>
+                </div>
+              </div>
+              <button class="btn btn-pri" type="submit">
+                <i class="bx bx-check"></i>Simpan tugas
+              </button>
+            </form>
+          </dialog>
+        </main>
+        <footer class="foot">
+          <p>© 2026 Fokusin · Proyek UAS Pemrograman Website</p>
+        </footer>
+      </div>
+    </div>
+    <script src="js/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Fokusin: manajemen tugas, Pomodoro, dan menara fokus yang tumbuh setiap sesi."
+    />
+    <title>Statistik · Fokusin</title>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="side">
+        <nav aria-label="Navigasi utama">
+          <ul>
+            <li>
+              <a href="index.html" title="Dashboard"
+                ><i class="bx bx-home-alt-2" aria-hidden="true"></i
+                ><span class="lbl vh">Dashboard</span></a
+              >
+            </li>
+            <li>
+              <a href="tugas.html" title="Tugas"
+                ><i class="bx bx-task" aria-hidden="true"></i
+                ><span class="lbl vh">Tugas</span></a
+              >
+            </li>
+            <li>
+              <a href="pomodoro.html" title="Pomodoro"
+                ><i class="bx bx-timer" aria-hidden="true"></i
+                ><span class="lbl vh">Pomodoro</span></a
+              >
+            </li>
+            <li>
+              <a href="statistik.html" title="Statistik" aria-current="page"
+                ><i class="bx bx-bar-chart-alt-2" aria-hidden="true"></i
+                ><span class="lbl vh">Statistik</span></a
+              >
+            </li>
+          </ul>
+        </nav>
+        <ul>
+          <li>
+            <a href="statistik.html#pencapaian" title="Pencapaian"
+              ><i class="bx bx-trophy" aria-hidden="true"></i
+              ><span class="lbl vh">Pencapaian</span></a
+            >
+          </li>
+        </ul>
+      </aside>
+      <div class="main">
+        <header class="topbar">
+          <a class="brand" href="index.html">fokus<b>in</b></a>
+          <form class="search" role="search" action="tugas.html" method="get">
+            <i class="bx bx-search" aria-hidden="true"></i
+            ><input
+              type="search"
+              name="q"
+              id="globalSearch"
+              placeholder="Cari tugas…"
+              aria-label="Cari tugas"
+            />
+          </form>
+          <button
+            class="kbd-btn"
+            type="button"
+            id="openPalette"
+            aria-label="Buka palet perintah"
+          >
+            <i class="bx bx-command" aria-hidden="true"></i><span>Ctrl K</span>
+          </button>
+          <a
+            class="lvl"
+            href="statistik.html#pencapaian"
+            aria-label="Level dan XP"
+            ><b id="lvlNum">Lv 1</b><i class="xpbar"><u id="xpFill"></u></i
+          ></a>
+          <button
+            class="icon-btn"
+            type="button"
+            id="themeToggle"
+            aria-label="Ganti tema terang atau gelap"
+          >
+            <i class="bx bx-moon" aria-hidden="true"></i>
+          </button>
+          <span class="av" title="Dilong">DL</span>
+          <a class="btn btn-pri" href="tugas.html#baru" aria-label="Tugas baru"
+            ><i class="bx bx-plus" aria-hidden="true"></i
+            ><span class="t">Tugas baru</span></a
+          >
+        </header>
+        <div class="ticker" aria-hidden="true">
+          <div>
+            <span>FOKUS</span><span>✦</span><span>SELESAIKAN</span><span>✦</span
+            ><span>ISTIRAHAT</span><span>✦</span><span>ULANGI</span
+            ><span>✦</span><span>TUMBUH</span><span>✦</span
+            ><span>SATU BALOK SATU SESI</span><span>✦</span><span>FOKUS</span
+            ><span>✦</span><span>SELESAIKAN</span><span>✦</span
+            ><span>ISTIRAHAT</span><span>✦</span><span>ULANGI</span
+            ><span>✦</span><span>TUMBUH</span><span>✦</span
+            ><span>SATU BALOK SATU SESI</span><span>✦</span>
+          </div>
+        </div>
+        <main id="konten">
+          <div class="bento">
+            <div class="s3 card tile reveal">
+              <span class="ic"><i class="bx bx-time-five"></i></span>
+              <div><b>0</b><span>Menit fokus</span></div>
+            </div>
+            <div class="s3 card tile sun reveal">
+              <span class="ic"><i class="bx bx-timer"></i></span>
+              <div><b>0</b><span>Sesi selesai</span></div>
+            </div>
+            <div class="s3 card tile night reveal">
+              <span class="ic"><i class="bx bx-check-double"></i></span>
+              <div><b>0</b><span>Tugas selesai</span></div>
+            </div>
+            <div class="s3 card tile hot reveal">
+              <span class="ic"><i class="bx bx-flame"></i></span>
+              <div><b>0</b><span>Streak harian</span></div>
+            </div>
+            <section class="card s8 reveal" aria-labelledby="h-g1">
+              <div class="card-head">
+                <div>
+                  <h2 id="h-g1">Waktu fokus per hari</h2>
+                  <p>Menit fokus per hari</p>
+                </div>
+              </div>
+              <div
+                class="bars"
+                role="img"
+                aria-label="Grafik batang waktu fokus tujuh hari"
+              ></div>
+            </section>
+            <section class="card s4 reveal" aria-labelledby="h-g2">
+              <div class="card-head">
+                <div><h2 id="h-g2">Pembagian waktu</h2></div>
+              </div>
+              <div class="donut" role="img" aria-label="Pembagian waktu"></div>
+              <ul class="legend"></ul>
+            </section>
+            <section class="card s7 reveal" aria-labelledby="h-jam">
+              <div class="card-head">
+                <div>
+                  <h2 id="h-jam">Jam emasmu</h2>
+                  <p id="jamTxt">Menit fokus menurut jam dalam sehari</p>
+                </div>
+              </div>
+              <div
+                class="hours"
+                id="hours"
+                role="img"
+                aria-label="Menit fokus per jam"
+              ></div>
+              <div class="hlab" aria-hidden="true">
+                <span>00</span><span>06</span><span>12</span><span>18</span
+                ><span>23</span>
+              </div>
+            </section>
+            <section class="card night s5 reveal" aria-labelledby="h-lv">
+              <div class="card-head">
+                <div>
+                  <h2 id="h-lv">Level</h2>
+                  <p>XP dari sesi dan tugas selesai</p>
+                </div>
+              </div>
+              <div class="lvlbox">
+                <div class="lvl-big">
+                  <b data-lv="num">1</b>
+                  <div>
+                    <strong data-lv="title">Pemula</strong
+                    ><span data-lv="xp">0 XP</span>
+                  </div>
+                </div>
+                <div class="xp-track"><u data-lv="fill"></u></div>
+                <p
+                  class="small muted"
+                  data-lv="next"
+                  style="margin-top: 10px"
+                ></p>
+                <div class="lvl-stats">
+                  <div><b data-lv="sesi">0</b><span>Sesi fokus</span></div>
+                  <div><b data-lv="tugas">0</b><span>Tugas selesai</span></div>
+                  <div><b data-lv="lencana">0</b><span>Lencana</span></div>
+                </div>
+              </div>
+            </section>
+            <section class="card s7 reveal" aria-labelledby="h-g3">
+              <div class="card-head">
+                <div>
+                  <h2 id="h-g3">Konsistensi 6 minggu</h2>
+                  <p>Semakin gelap, semakin banyak sesi</p>
+                </div>
+              </div>
+              <div class="heat"></div>
+            </section>
+            <section class="card s5 reveal" aria-labelledby="h-data">
+              <div class="card-head">
+                <div>
+                  <h2 id="h-data">Data kamu</h2>
+                  <p>Tersimpan di peramban ini</p>
+                </div>
+              </div>
+              <p class="small" style="color: var(--mu)">
+                Ekspor sebagai cadangan, impor di perangkat lain, atau mulai
+                dari awal.
+              </p>
+              <div class="tools">
+                <button class="btn btn-dark" type="button" id="btnExport">
+                  <i class="bx bx-download"></i>Ekspor</button
+                ><label
+                  class="btn btn-ghost"
+                  for="fileImport"
+                  style="cursor: pointer"
+                  ><i class="bx bx-upload"></i>Impor</label
+                ><input
+                  id="fileImport"
+                  type="file"
+                  accept="application/json"
+                  class="vh"
+                /><button class="btn btn-ghost" type="button" id="btnDemo">
+                  Data contoh</button
+                ><button class="btn btn-ghost" type="button" id="btnWipe">
+                  Kosongkan
+                </button>
+              </div>
+            </section>
+            <section
+              class="card s12 reveal"
+              id="pencapaian"
+              aria-labelledby="h-bd"
+            >
+              <div class="card-head">
+                <div>
+                  <h2 id="h-bd">Pencapaian</h2>
+                  <p id="bdSum"></p>
+                </div>
+              </div>
+              <div class="badges" id="badges"></div>
+            </section>
+            <section
+              class="card hot s12 reveal"
+              id="tentang"
+              aria-labelledby="h-g4"
+            >
+              <div class="card-head">
+                <div>
+                  <h2 id="h-g4">Tentang proyek</h2>
+                  <p>UAS Pemrograman Website</p>
+                </div>
+              </div>
+              <p>
+                Fokusin menggabungkan manajemen tugas, Pomodoro, dan gamifikasi.
+                Dibuat dengan HTML5, CSS3, dan Vanilla JavaScript tanpa
+                framework.
+              </p>
+              <div class="tech">
+                <span class="chip">HTML5</span><span class="chip">CSS3</span
+                ><span class="chip">JavaScript</span
+                ><span class="chip">localStorage</span
+                ><span class="chip">Web Audio</span
+                ><span class="chip">CSS 3D</span>
+              </div>
+            </section>
+          </div>
+        </main>
+        <footer class="foot">
+          <p>© 2026 Fokusin · Proyek UAS Pemrograman Website</p>
+        </footer>
+      </div>
+    </div>
+    <script src="js/script.js"></script>
+  </body>
+</html>

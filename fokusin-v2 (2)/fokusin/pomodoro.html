@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Fokusin: manajemen tugas, Pomodoro, dan menara fokus yang tumbuh setiap sesi."
+    />
+    <title>Pomodoro · Fokusin</title>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="side">
+        <nav aria-label="Navigasi utama">
+          <ul>
+            <li>
+              <a href="index.html" title="Dashboard"
+                ><i class="bx bx-home-alt-2" aria-hidden="true"></i
+                ><span class="lbl vh">Dashboard</span></a
+              >
+            </li>
+            <li>
+              <a href="tugas.html" title="Tugas"
+                ><i class="bx bx-task" aria-hidden="true"></i
+                ><span class="lbl vh">Tugas</span></a
+              >
+            </li>
+            <li>
+              <a href="pomodoro.html" title="Pomodoro" aria-current="page"
+                ><i class="bx bx-timer" aria-hidden="true"></i
+                ><span class="lbl vh">Pomodoro</span></a
+              >
+            </li>
+            <li>
+              <a href="statistik.html" title="Statistik"
+                ><i class="bx bx-bar-chart-alt-2" aria-hidden="true"></i
+                ><span class="lbl vh">Statistik</span></a
+              >
+            </li>
+          </ul>
+        </nav>
+        <ul>
+          <li>
+            <a href="statistik.html#pencapaian" title="Pencapaian"
+              ><i class="bx bx-trophy" aria-hidden="true"></i
+              ><span class="lbl vh">Pencapaian</span></a
+            >
+          </li>
+        </ul>
+      </aside>
+      <div class="main">
+        <header class="topbar">
+          <a class="brand" href="index.html">fokus<b>in</b></a>
+          <form class="search" role="search" action="tugas.html" method="get">
+            <i class="bx bx-search" aria-hidden="true"></i
+            ><input
+              type="search"
+              name="q"
+              id="globalSearch"
+              placeholder="Cari tugas…"
+              aria-label="Cari tugas"
+            />
+          </form>
+          <button
+            class="kbd-btn"
+            type="button"
+            id="openPalette"
+            aria-label="Buka palet perintah"
+          >
+            <i class="bx bx-command" aria-hidden="true"></i><span>Ctrl K</span>
+          </button>
+          <a
+            class="lvl"
+            href="statistik.html#pencapaian"
+            aria-label="Level dan XP"
+            ><b id="lvlNum">Lv 1</b><i class="xpbar"><u id="xpFill"></u></i
+          ></a>
+          <button
+            class="icon-btn"
+            type="button"
+            id="themeToggle"
+            aria-label="Ganti tema terang atau gelap"
+          >
+            <i class="bx bx-moon" aria-hidden="true"></i>
+          </button>
+          <span class="av" title="Dilong">DL</span>
+          <a class="btn btn-pri" href="tugas.html#baru" aria-label="Tugas baru"
+            ><i class="bx bx-plus" aria-hidden="true"></i
+            ><span class="t">Tugas baru</span></a
+          >
+        </header>
+        <div class="ticker" aria-hidden="true">
+          <div>
+            <span>FOKUS</span><span>✦</span><span>SELESAIKAN</span><span>✦</span
+            ><span>ISTIRAHAT</span><span>✦</span><span>ULANGI</span
+            ><span>✦</span><span>TUMBUH</span><span>✦</span
+            ><span>SATU BALOK SATU SESI</span><span>✦</span><span>FOKUS</span
+            ><span>✦</span><span>SELESAIKAN</span><span>✦</span
+            ><span>ISTIRAHAT</span><span>✦</span><span>ULANGI</span
+            ><span>✦</span><span>TUMBUH</span><span>✦</span
+            ><span>SATU BALOK SATU SESI</span><span>✦</span>
+          </div>
+        </div>
+        <main id="konten">
+          <div class="pomo">
+            <section
+              class="card hot stage reveal"
+              aria-labelledby="h-pomo"
+              data-mode="fokus"
+              data-run="0"
+            >
+              <h2 class="vh" id="h-pomo">Timer Pomodoro</h2>
+              <div class="stage-top">
+                <button class="zen-btn" type="button" id="pipBtn">
+                  <i class="bx bx-window-open" aria-hidden="true"></i
+                  ><span>Jendela mini</span>
+                </button>
+                <div class="tabs" role="tablist" aria-label="Mode timer">
+                  <button role="tab" aria-selected="true" type="button">
+                    Fokus</button
+                  ><button role="tab" aria-selected="false" type="button">
+                    Istirahat pendek</button
+                  ><button role="tab" aria-selected="false" type="button">
+                    Istirahat panjang
+                  </button>
+                </div>
+                <button class="zen-btn" type="button" id="zenBtn">
+                  <i class="bx bx-fullscreen" aria-hidden="true"></i
+                  ><span>Mode Zen</span>
+                </button>
+              </div>
+              <div class="intent">
+                <label class="vh" for="niat">Niat sesi</label
+                ><input
+                  id="niat"
+                  type="text"
+                  maxlength="80"
+                  placeholder="Apa yang ingin kamu selesaikan di sesi ini?"
+                />
+              </div>
+              <div class="ring" style="--p: 0">
+                <div><b id="waktu">25:00</b><small>Sesi fokus ke-1</small></div>
+              </div>
+              <div class="breathe" aria-live="off">
+                <div class="orb"></div>
+                <span id="breatheTxt">Tarik napas…</span>
+              </div>
+              <div class="ctrl">
+                <button class="rb" type="button" aria-label="Reset">
+                  <i class="bx bx-reset"></i></button
+                ><button class="rb big" type="button" aria-label="Mulai">
+                  <i class="bx bx-play"></i></button
+                ><button class="rb" type="button" aria-label="Lewati">
+                  <i class="bx bx-skip-next"></i>
+                </button>
+              </div>
+              <div class="sounds" role="group" aria-label="Suara latar">
+                <span>Suara</span
+                ><button type="button" data-s="hening" aria-pressed="true">
+                  Hening</button
+                ><button type="button" data-s="hujan" aria-pressed="false">
+                  Hujan</button
+                ><button type="button" data-s="ombak" aria-pressed="false">
+                  Ombak</button
+                ><button type="button" data-s="angin" aria-pressed="false">
+                  Angin</button
+                ><label class="vh" for="vol">Volume</label
+                ><input id="vol" type="range" min="5" max="100" value="40" />
+              </div>
+              <div class="dots" role="img" aria-label="0 dari 4 sesi selesai">
+                <i></i><i></i><i></i><i></i>
+              </div>
+              <p class="keys">
+                <kbd>Spasi</kbd> mulai/jeda · <kbd>R</kbd> reset ·
+                <kbd>S</kbd> lewati · <kbd>Z</kbd> zen
+              </p>
+            </section>
+            <div class="side-col">
+              <section class="card reveal" aria-labelledby="h-fk">
+                <div class="card-head">
+                  <div>
+                    <h2 id="h-fk">Tugas yang difokuskan</h2>
+                    <p>Sesi selesai tercatat ke tugas ini</p>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="vh" for="pilihTugas">Pilih tugas</label
+                  ><select id="pilihTugas"></select>
+                </div>
+              </section>
+              <section class="card night reveal" aria-labelledby="h-mn">
+                <div class="card-head">
+                  <div>
+                    <h2 id="h-mn">Menara fokus</h2>
+                    <p id="mnCap">Satu balok untuk setiap sesi</p>
+                  </div>
+                </div>
+                <div class="iso sm">
+                  <div class="scene" id="towerMini" aria-hidden="true">
+                    <div class="plat"></div>
+                  </div>
+                </div>
+              </section>
+              <details class="card reveal set-d">
+                <summary>Pengaturan durasi</summary>
+                <p class="small" style="color: var(--mu); margin: 6px 0 12px">
+                  Dalam menit
+                </p>
+                <form class="form" id="setForm" novalidate>
+                  <div class="two">
+                    <div class="field">
+                      <label for="dFokus">Fokus</label
+                      ><input id="dFokus" type="number" min="1" max="90" />
+                    </div>
+                    <div class="field">
+                      <label for="dPendek">Istirahat pendek</label
+                      ><input id="dPendek" type="number" min="1" max="30" />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="dPanjang">Istirahat panjang</label
+                    ><input id="dPanjang" type="number" min="1" max="60" />
+                  </div>
+                  <small class="err" id="err-set" role="alert" hidden
+                    >Durasi harus angka bulat di rentang yang diizinkan.</small
+                  ><button class="btn btn-dark" type="submit">
+                    Simpan durasi
+                  </button>
+                </form>
+              </details>
+              <section class="card reveal" aria-labelledby="h-ses">
+                <div class="card-head"><h2 id="h-ses">Sesi hari ini</h2></div>
+                <ul class="rows"></ul>
+              </section>
+            </div>
+          </div>
+        </main>
+        <footer class="foot">
+          <p>© 2026 Fokusin · Proyek UAS Pemrograman Website</p>
+        </footer>
+      </div>
+    </div>
+    <script src="js/script.js"></script>
+  </body>
+</html>
